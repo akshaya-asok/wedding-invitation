@@ -455,15 +455,25 @@
       mandalaScrollState.set(ring, 0);
     });
 
-    // Trigger Hero entrance animations on next frame
-    requestAnimationFrame(() => {
+    // Expose Hero Entrance trigger so it starts right as the double doors open
+    function triggerHeroEntrance() {
       requestAnimationFrame(() => {
-        if (sky2) sky2.classList.add("is-visible");
-        if (structure) structure.classList.add("is-entered");
-        if (petalsContainer) petalsContainer.classList.add("is-entered");
-        heroWords.forEach((w) => w.classList.add("is-entered"));
+        requestAnimationFrame(() => {
+          if (sky2) sky2.classList.add("is-visible");
+          if (structure) structure.classList.add("is-entered");
+          if (petalsContainer) petalsContainer.classList.add("is-entered");
+          heroWords.forEach((w) => w.classList.add("is-entered"));
+        });
       });
-    });
+    }
+
+    window.__triggerHeroEntrance = triggerHeroEntrance;
+
+    // If no door cover is present, trigger immediately
+    const doorCover = document.getElementById("invitation-door-cover");
+    if (!doorCover || doorCover.classList.contains("is-removed")) {
+      triggerHeroEntrance();
+    }
 
     // Scroll Parallax for Couple Names & Scroll-Linked Transforms for Sticky Mandala CTAs
     function updateScrollTransforms() {
@@ -776,150 +786,38 @@
       }
     });
 
-    // Start playing automatically right as the website loads (including inside mobile preview iframe)
-    if (CFG.meta?.autoplayMusic !== false) {
-      const unlockEvents = [
-        "pointerdown",
-        "pointermove",
-        "pointerup",
-        "mousedown",
-        "mousemove",
-        "mouseenter",
-        "touchstart",
-        "touchmove",
-        "touchend",
-        "wheel",
-        "scroll",
-        "click",
-        "keydown",
-        "focus",
-      ];
-
-      const removeUnlockListeners = () => {
-        unlockEvents.forEach((evt) => {
-          window.removeEventListener(evt, unlockAudioOnInteraction, { capture: true });
-          document.removeEventListener(evt, unlockAudioOnInteraction, { capture: true });
-        });
-        try {
-          if (window.parent && window.parent !== window) {
-            unlockEvents.forEach((evt) => {
-              window.parent.removeEventListener(evt, unlockAudioOnInteraction, { capture: true });
-              window.parent.document.removeEventListener(evt, unlockAudioOnInteraction, { capture: true });
-            });
+    // Expose direct play starter for the Double-Door Cover tap gesture
+    function startMusicFromDoorTap() {
+      try {
+        const AudioCtx = window.AudioContext || window.webkitAudioContext;
+        if (AudioCtx) {
+          if (!window.__weddingAudioCtx) {
+            window.__weddingAudioCtx = new AudioCtx();
           }
-        } catch (_) {}
-      };
-
-      const unlockAudioOnInteraction = (e) => {
-        if (e && e.target && btn.contains(e.target)) return;
-        if (userManuallyStopped || hasCompletedAutoWindow) {
-          removeUnlockListeners();
-          return;
-        }
-        try {
-          const AudioCtx = window.AudioContext || window.webkitAudioContext;
-          if (AudioCtx) {
-            if (!window.__weddingAudioCtx) {
-              window.__weddingAudioCtx = new AudioCtx();
-            }
-            if (window.__weddingAudioCtx.state === "suspended") {
-              window.__weddingAudioCtx.resume().catch(() => {});
-            }
+          if (window.__weddingAudioCtx.state === "suspended") {
+            window.__weddingAudioCtx.resume().catch(() => {});
           }
-        } catch (_) {}
-
-        audio.muted = false;
-        audio.volume = 1.0;
-        const p = audio.play();
-        if (p && typeof p.then === "function") {
-          p.then(() => {
-            if (!audio.paused && !audio.muted) {
-              updateIcon(true);
-              removeUnlockListeners();
-            }
-          }).catch(() => {});
         }
-      };
+      } catch (_) {}
 
-      const attachUnlockListeners = () => {
-        unlockEvents.forEach((evt) => {
-          window.addEventListener(evt, unlockAudioOnInteraction, {
-            capture: true,
-            passive: true,
+      userManuallyStopped = false;
+      hasCompletedAutoWindow = false;
+      audio.muted = false;
+      audio.volume = 1.0;
+      const playPromise = audio.play();
+      if (playPromise && typeof playPromise.then === "function") {
+        playPromise
+          .then(() => {
+            updateIcon(true);
+          })
+          .catch(() => {
+            updateIcon(false);
           });
-          document.addEventListener(evt, unlockAudioOnInteraction, {
-            capture: true,
-            passive: true,
-          });
-        });
-        try {
-          if (window.parent && window.parent !== window) {
-            unlockEvents.forEach((evt) => {
-              window.parent.addEventListener(evt, unlockAudioOnInteraction, {
-                capture: true,
-                passive: true,
-              });
-              window.parent.document.addEventListener(evt, unlockAudioOnInteraction, {
-                capture: true,
-                passive: true,
-              });
-            });
-          }
-        } catch (_) {}
-      };
-
-      const attemptImmediateAutoplay = () => {
-        if (userManuallyStopped || hasCompletedAutoWindow) return;
-        if (!audio.paused && !audio.muted) return;
-
-        audio.muted = false;
-        audio.volume = 1.0;
-        const playPromise = audio.play();
-        if (playPromise && typeof playPromise.then === "function") {
-          playPromise
-            .then(() => {
-              updateIcon(true);
-              removeUnlockListeners();
-            })
-            .catch(() => {
-              attachUnlockListeners();
-              // Start muted immediately so playback clock begins on load and unmutes seamlessly
-              audio.muted = true;
-              audio.play()
-                .then(() => {
-                  updateIcon(true);
-                  // Attempt immediate unmute right after muted playback starts (works when Media Engagement or iframe delegation allows it)
-                  setTimeout(() => {
-                    if (!userManuallyStopped && !hasCompletedAutoWindow) {
-                      audio.muted = false;
-                      if (audio.paused) {
-                        audio.muted = true;
-                        audio.play().catch(() => {});
-                      } else {
-                        removeUnlockListeners();
-                      }
-                    }
-                  }, 60);
-                })
-                .catch(() => {
-                  audio.muted = false;
-                  updateIcon(false);
-                });
-            });
-        }
-      };
-
-      window.addEventListener("message", (evt) => {
-        if (evt && evt.data === "wedding-unlock-audio") {
-          unlockAudioOnInteraction();
-        }
-      });
-
-      attemptImmediateAutoplay();
-      audio.addEventListener("loadedmetadata", attemptImmediateAutoplay, { once: true });
-      audio.addEventListener("canplay", attemptImmediateAutoplay, { once: true });
-      window.addEventListener("load", attemptImmediateAutoplay, { once: true });
+      }
     }
+
+    window.__startWeddingMusicFromCover = startMusicFromDoorTap;
+    updateIcon(!audio.paused && !audio.muted);
   }
 
   /* ==========================================================================
@@ -1113,18 +1011,84 @@
   }
 
   /* ==========================================================================
+     10. ROYAL DOUBLE-DOOR COVER (TAP MIDDLE TO OPEN & START MUSIC + SITE LOAD)
+     ========================================================================== */
+  function initDoorCover() {
+    const cover = document.getElementById("invitation-door-cover");
+    const centerTrigger = document.getElementById("door-center-trigger");
+    if (!cover) {
+      document.body.classList.remove("cover-locked");
+      initPetalCanvas();
+      if (typeof window.__triggerHeroEntrance === "function") {
+        window.__triggerHeroEntrance();
+      }
+      return;
+    }
+
+    let isOpened = false;
+
+    function openDoors() {
+      if (isOpened) return;
+      isOpened = true;
+
+      // 1. Start background music immediately inside the user's tap gesture
+      if (typeof window.__startWeddingMusicFromCover === "function") {
+        window.__startWeddingMusicFromCover();
+      }
+
+      // 2. Swing both doors open from the center
+      cover.classList.add("is-opening");
+      cover.setAttribute("aria-hidden", "true");
+
+      // 3. Trigger the grand website loading/entrance choreography as the doors part
+      setTimeout(() => {
+        document.body.classList.remove("cover-locked");
+        initPetalCanvas();
+        if (typeof window.__triggerHeroEntrance === "function") {
+          window.__triggerHeroEntrance();
+        }
+      }, 160);
+
+      // 4. Fully remove cover element after the 3D door swing finishes
+      setTimeout(() => {
+        cover.classList.add("is-removed");
+      }, 2450);
+    }
+
+    if (centerTrigger) {
+      centerTrigger.addEventListener("click", (e) => {
+        e.stopPropagation();
+        openDoors();
+      });
+    }
+
+    // Also allow tapping anywhere along the central vertical meeting zone of the two doors
+    cover.addEventListener("click", (e) => {
+      if (isOpened) return;
+      const vw = window.innerWidth || 1;
+      const vh = window.innerHeight || 1;
+      const xRatio = e.clientX / vw;
+      const yRatio = e.clientY / vh;
+      // Middle band of the double doors (center 36% width, center 56% height)
+      if (xRatio >= 0.32 && xRatio <= 0.68 && yRatio >= 0.22 && yRatio <= 0.78) {
+        openDoors();
+      }
+    });
+  }
+
+  /* ==========================================================================
      INITIALIZE ALL MODULES ON DOM CONTENT LOADED
      ========================================================================== */
   document.addEventListener("DOMContentLoaded", () => {
     applyWeddingConfig();
     initHeroAndScrollEffects();
-    initPetalCanvas();
     initShipDividers();
     initMirrorSlideshow();
     initAudioPlayer();
     initCountdown();
     initRsvpGoogleForm();
     initCouplePhotoCarousel();
+    initDoorCover();
   });
 })();
 

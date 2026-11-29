@@ -47,6 +47,270 @@ body {
   overflow-x: hidden;
 }
 
+body.cover-locked {
+  overflow: hidden;
+  height: 100vh;
+  touch-action: none;
+}
+
+/* Hide floating music button while the closed door cover is active */
+body.cover-locked .music-sticky-bar {
+  opacity: 0;
+  pointer-events: none;
+  transform: scale(0.85);
+}
+
+.music-sticky-bar {
+  transition: opacity 0.9s ease, transform 0.9s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* ==========================================================================
+   0. HAND-PAINTED WATERCOLOR DOUBLE-DOOR COVER (NO TEXT, TAP MIDDLE TO OPEN)
+   ========================================================================== */
+.door-cover {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  height: 100dvh;
+  z-index: 9999;
+  overflow: hidden;
+  user-select: none;
+  -webkit-user-select: none;
+  pointer-events: auto;
+  transition: opacity 0.9s ease 1.55s, visibility 0.9s ease 1.55s;
+}
+
+.door-cover.is-opening {
+  pointer-events: none;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.door-cover.is-removed {
+  display: none !important;
+}
+
+/* Warm morning golden sunlight spilling from behind the painted doors as they part */
+.door-light-bloom {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(
+    ellipse 52% 78% at 50% 52%,
+    rgba(255, 251, 235, 0.96) 0%,
+    rgba(250, 229, 172, 0.72) 30%,
+    rgba(232, 189, 108, 0.28) 62%,
+    rgba(255, 248, 228, 0) 100%
+  );
+  transform: scaleX(0.06);
+  transition:
+    opacity 1.15s cubic-bezier(0.16, 1, 0.3, 1),
+    transform 1.75s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.door-cover.is-opening .door-light-bloom {
+  opacity: 1;
+  transform: scaleX(1.45);
+}
+
+/* 3D Perspective Stage holding Left and Right Hand-Painted Doors */
+.door-stage {
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  perspective: 2200px;
+  perspective-origin: 50% 52%;
+  transform-style: preserve-3d;
+}
+
+.door-panel {
+  position: relative;
+  width: 50%;
+  height: 100%;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+  transition:
+    transform 2.25s cubic-bezier(0.22, 0.95, 0.26, 1) 0.1s,
+    filter 1.9s ease 0.1s;
+}
+
+.door-left {
+  transform-origin: left center;
+  box-shadow: 10px 0 34px rgba(58, 42, 22, 0.28);
+}
+
+.door-right {
+  transform-origin: right center;
+  box-shadow: -10px 0 34px rgba(58, 42, 22, 0.28);
+}
+
+/* 3D Outward/Sideways Swing on Both Sides when Tapped in the Middle */
+.door-cover.is-opening .door-left {
+  transform: translate3d(-14%, 0, 0) rotateY(-102deg);
+  filter: brightness(0.96);
+}
+
+.door-cover.is-opening .door-right {
+  transform: translate3d(14%, 0, 0) rotateY(102deg);
+  filter: brightness(0.96);
+}
+
+/* Hand-Painted Watercolor Surface Container */
+.door-surface {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  background-color: #f9efd8;
+}
+
+/* Seamless Split Watercolor Door Images Pinned to the Exact Center Seam */
+.door-painting-img {
+  position: absolute;
+  top: 0;
+  height: 100%;
+  width: auto;
+  max-width: none;
+  display: block;
+  pointer-events: none;
+  user-select: none;
+  -webkit-user-drag: none;
+}
+
+.door-painting-left {
+  right: 0;
+}
+
+.door-painting-right {
+  left: 0;
+}
+
+/* 3D Painted Wooden Door Edge Thickness Revealed as Doors Swing Open */
+.door-thickness-edge {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 12px;
+  z-index: 4;
+  pointer-events: none;
+  opacity: 0;
+  background: linear-gradient(
+    180deg,
+    #d8c39e 0%,
+    #efe1c6 25%,
+    #cbb38c 55%,
+    #e6d5b8 80%,
+    #bfa57b 100%
+  );
+  transition: opacity 0.35s ease;
+}
+
+.door-left .door-thickness-edge {
+  right: 0;
+  transform: rotateY(90deg);
+  transform-origin: right center;
+  box-shadow: inset 0 0 4px rgba(84, 58, 28, 0.45);
+}
+
+.door-right .door-thickness-edge {
+  left: 0;
+  transform: rotateY(-90deg);
+  transform-origin: left center;
+  box-shadow: inset 0 0 4px rgba(84, 58, 28, 0.45);
+}
+
+.door-cover.is-opening .door-thickness-edge {
+  opacity: 1;
+}
+
+/* Subtle Warm Sunlight Shimmer on the Central Antique Brass Handles (Non-Obvious Cue) */
+.door-handle-gleam {
+  position: absolute;
+  top: 56.5%;
+  width: 58px;
+  height: 126px;
+  transform: translateY(-50%);
+  border-radius: 50%;
+  pointer-events: none;
+  z-index: 3;
+  background: radial-gradient(
+    ellipse 60% 60% at 50% 50%,
+    rgba(255, 245, 200, 0.42) 0%,
+    rgba(243, 206, 118, 0.16) 55%,
+    rgba(255, 245, 200, 0) 100%
+  );
+  mix-blend-mode: soft-light;
+  animation: handleSunGleam 3.2s ease-in-out infinite alternate;
+}
+
+.door-handle-gleam-left {
+  right: 4px;
+}
+
+.door-handle-gleam-right {
+  left: 4px;
+}
+
+@keyframes handleSunGleam {
+  0% {
+    opacity: 0.35;
+    transform: translateY(-50%) scale(0.92);
+  }
+  100% {
+    opacity: 0.95;
+    transform: translateY(-50%) scale(1.12);
+  }
+}
+
+/* Soft Painterly Paper & Warm Sunlight Frame Vignette */
+.door-archway-frame {
+  position: absolute;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  box-shadow:
+    inset 0 0 68px rgba(92, 66, 36, 0.22),
+    inset 0 0 18px rgba(124, 92, 52, 0.14);
+  transition: opacity 0.85s ease 0.2s;
+}
+
+.door-cover.is-opening .door-archway-frame {
+  opacity: 0;
+}
+
+/* Invisible Central Tap Target over the Antique Brass Handles (Zero Text) */
+.door-center-trigger {
+  position: absolute;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  width: clamp(220px, 36vw, 400px);
+  height: clamp(260px, 44vh, 460px);
+  border-radius: 50%;
+  border: none;
+  outline: none;
+  background: transparent;
+  cursor: pointer;
+  z-index: 10;
+  padding: 0;
+  margin: 0;
+  -webkit-tap-highlight-color: transparent;
+  appearance: none;
+}
+
+@media (max-width: 809.98px) {
+  .door-center-trigger {
+    width: min(74vw, 310px);
+    height: min(52vh, 360px);
+  }
+}
+
 @media (max-width: 809.98px) {
 
   html,
@@ -445,12 +709,13 @@ body {
     0 0 14px rgba(255, 240, 210, 0.35);
 }
 
-/* Stylized Plain Text Closing Greeting ("We can't wait to see you there!" in Satisfy Font) */
+/* Stylized Smile-Curved Closing Greeting ("We can't wait to see you there!" in Satisfy Font) */
 .closing-greeting-wrapper {
   position: relative;
   z-index: 4;
   width: 100%;
-  padding: 18px 24px 36px;
+  margin-top: -24px;
+  padding: 4px 16px 36px;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -458,15 +723,27 @@ body {
 }
 
 .closing-greeting-text {
+  width: min(94vw, 620px);
+  margin: 0;
+  line-height: 0;
+}
+
+.closing-greeting-svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+  display: block;
+  filter:
+    drop-shadow(0 3px 14px rgba(12, 17, 7, 0.8))
+    drop-shadow(0 1px 4px rgba(12, 17, 7, 0.65));
+}
+
+.closing-greeting-svg-text {
   font-family: var(--font-satisfy);
-  font-size: 48px;
+  font-size: 44px;
   font-weight: 400;
   letter-spacing: 0.015em;
-  line-height: 1.28;
-  color: #f7e9c0;
-  text-shadow:
-    0 3px 16px rgba(12, 17, 7, 0.78),
-    0 1px 4px rgba(12, 17, 7, 0.6);
+  fill: #f7e9c0;
 }
 
 /* Framed Couple Photos (1we & 2we — Simple Translucent Olive-Glass & Champagne-Gold Borders) */
@@ -1858,11 +2135,16 @@ body {
   }
 
   .closing-greeting-wrapper {
-    padding: 12px 18px 28px;
+    margin-top: -18px;
+    padding: 0 10px 28px;
   }
 
   .closing-greeting-text {
-    font-size: 30px;
+    width: min(96vw, 430px);
+  }
+
+  .closing-greeting-svg-text {
+    font-size: 44px;
   }
 
   .framed-photo-slot,

@@ -14,12 +14,62 @@
     href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Infant:wght@400;700&family=Cormorant+Unicase:wght@400&family=Cormorant+Upright:wght@400;700&family=Cormorant:wght@400;600&family=Gotu&family=Manrope:wght@600&family=Merienda:wght@400;600;700&family=Satisfy&family=Yaldevi:wght@400&display=swap"
     rel="stylesheet" />
 
+  <link rel="preload" as="image" href="assets/door-left.jpg" fetchpriority="high" />
+  <link rel="preload" as="image" href="assets/door-right.jpg" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/petal.png" />
   <link rel="preload" as="audio" href="assets/music.mp3" type="audio/mpeg" />
   <link rel="stylesheet" href="styles.css" />
 </head>
 
-<body>
+<body class="cover-locked">
+  <!-- ====================================================================
+       0. HAND-PAINTED WATERCOLOR DOUBLE-DOOR COVER (NO TEXT, TAP MIDDLE)
+       ==================================================================== -->
+  <div id="invitation-door-cover" class="door-cover" aria-hidden="false">
+    <!-- Warm morning sunlight bloom that radiates through the center seam as doors part -->
+    <div class="door-light-bloom" aria-hidden="true"></div>
+
+    <!-- 3D Perspective Stage for Hand-Painted Double Doors -->
+    <div class="door-stage">
+      <!-- LEFT PAINTED DOOR PANEL -->
+      <div class="door-panel door-left">
+        <div class="door-surface">
+          <img
+            class="door-painting-img door-painting-left"
+            src="assets/door-left.jpg"
+            alt=""
+            decoding="sync"
+            fetchpriority="high"
+            draggable="false"
+          />
+          <div class="door-handle-gleam door-handle-gleam-left" aria-hidden="true"></div>
+          <div class="door-thickness-edge" aria-hidden="true"></div>
+        </div>
+      </div>
+
+      <!-- RIGHT PAINTED DOOR PANEL -->
+      <div class="door-panel door-right">
+        <div class="door-surface">
+          <img
+            class="door-painting-img door-painting-right"
+            src="assets/door-right.jpg"
+            alt=""
+            decoding="sync"
+            fetchpriority="high"
+            draggable="false"
+          />
+          <div class="door-handle-gleam door-handle-gleam-right" aria-hidden="true"></div>
+          <div class="door-thickness-edge" aria-hidden="true"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Subtle Painterly Sunlight & Paper Vignette Overlay -->
+    <div class="door-archway-frame" aria-hidden="true"></div>
+
+    <!-- Invisible Middle Hit Target over the Central Antique Brass Handles (Zero Text) -->
+    <button id="door-center-trigger" class="door-center-trigger" type="button" aria-label="Open invitation doors"></button>
+  </div>
   <div id="top" class="page-root">
 
     <!-- ====================================================================
@@ -28,7 +78,7 @@
     <div class="music-sticky-bar" aria-label="Background Music Controls">
       <div class="music-btn-wrapper">
         <button id="music-toggle-btn" class="music-btn" type="button" aria-label="Pause music">
-          <audio id="wedding-audio" src="assets/music.mp3" autoplay preload="auto"></audio>
+          <audio id="wedding-audio" src="assets/music.mp3" preload="auto"></audio>
           <svg id="music-icon-svg" viewBox="0 0 16 16" xmlns="http://www.w3.org/2000/svg">
             <rect x="3.5" y="2" width="3.2" height="12" rx="1" fill="currentColor"></rect>
             <rect x="9.3" y="2" width="3.2" height="12" rx="1" fill="currentColor"></rect>
@@ -191,9 +241,20 @@
             </figure>
           </div>
 
-          <!-- Stylized Plain Text Closing Message Under Second Picture -->
+          <!-- Stylized Smile-Curved Closing Message Under Second Picture -->
           <div class="closing-greeting-wrapper">
-            <h2 class="closing-greeting-text">We can&rsquo;t wait to see you there!</h2>
+            <h2 class="closing-greeting-text" aria-label="We can’t wait to see you there!">
+              <svg class="closing-greeting-svg" viewBox="0 0 640 165" xmlns="http://www.w3.org/2000/svg" role="img" aria-hidden="true">
+                <defs>
+                  <path id="closing-smile-curve" d="M 26,42 Q 320,152 614,42" fill="none" />
+                </defs>
+                <text class="closing-greeting-svg-text">
+                  <textPath href="#closing-smile-curve" startOffset="50%" text-anchor="middle">
+                    We can&#8217;t wait to see you there!
+                  </textPath>
+                </text>
+              </svg>
+            </h2>
           </div>
         </div>
       </section>
