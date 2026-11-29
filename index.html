@@ -29,6 +29,9 @@
     <!-- Warm morning sunlight bloom that radiates through the center seam as doors part -->
     <div class="door-light-bloom" aria-hidden="true"></div>
 
+    <!-- Subtle Vertical Golden Light Sliver that Peeks through the Center Seam while Idle -->
+    <div class="door-seam-light-sliver" aria-hidden="true"></div>
+
     <!-- 3D Perspective Stage for Hand-Painted Double Doors -->
     <div class="door-stage">
       <!-- LEFT PAINTED DOOR PANEL -->
@@ -67,8 +70,14 @@
     <!-- Subtle Painterly Sunlight & Paper Vignette Overlay -->
     <div class="door-archway-frame" aria-hidden="true"></div>
 
-    <!-- Invisible Middle Hit Target over the Central Antique Brass Handles (Zero Text) -->
-    <button id="door-center-trigger" class="door-center-trigger" type="button" aria-label="Open invitation doors"></button>
+    <!-- Invisible Middle Hit Target over the Central Antique Brass Handles with Minimal Golden Touch-Ripple Rings (Zero Text) -->
+    <button id="door-center-trigger" class="door-center-trigger" type="button" aria-label="Open invitation doors">
+      <span class="door-tap-cue" aria-hidden="true">
+        <span class="door-tap-ripple ripple-1"></span>
+        <span class="door-tap-ripple ripple-2"></span>
+        <span class="door-tap-core"></span>
+      </span>
+    </button>
   </div>
   <div id="top" class="page-root">
 

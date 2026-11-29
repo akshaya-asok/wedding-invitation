@@ -116,6 +116,45 @@ body.cover-locked .music-sticky-bar {
   transform: scaleX(1.45);
 }
 
+/* Subtle vertical golden light sliver peeking through the center crack before tap */
+.door-seam-light-sliver {
+  position: absolute;
+  top: 6%;
+  bottom: 8%;
+  left: 50%;
+  width: 14px;
+  transform: translateX(-50%) scaleX(0.35);
+  z-index: 2;
+  pointer-events: none;
+  background: radial-gradient(
+    ellipse 50% 48% at 50% 54%,
+    rgba(255, 252, 232, 0.98) 0%,
+    rgba(255, 224, 142, 0.85) 38%,
+    rgba(232, 178, 78, 0.35) 72%,
+    rgba(255, 245, 210, 0) 100%
+  );
+  filter: blur(2px);
+  opacity: 0.25;
+  animation: seamLightPeek 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+.door-cover.is-opening .door-seam-light-sliver {
+  animation: none;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+@keyframes seamLightPeek {
+  0%, 18%, 100% {
+    opacity: 0.18;
+    transform: translateX(-50%) scaleX(0.28);
+  }
+  46%, 56% {
+    opacity: 0.95;
+    transform: translateX(-50%) scaleX(1.35);
+  }
+}
+
 /* 3D Perspective Stage holding Left and Right Hand-Painted Doors */
 .door-stage {
   position: absolute;
@@ -143,20 +182,42 @@ body.cover-locked .music-sticky-bar {
 .door-left {
   transform-origin: left center;
   box-shadow: 10px 0 34px rgba(58, 42, 22, 0.28);
+  animation: doorIdlePeekLeft 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
 }
 
 .door-right {
   transform-origin: right center;
   box-shadow: -10px 0 34px rgba(58, 42, 22, 0.28);
+  animation: doorIdlePeekRight 3.4s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+}
+
+@keyframes doorIdlePeekLeft {
+  0%, 18%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+  }
+  46%, 56% {
+    transform: translate3d(-2.5px, 0, 0) rotateY(-4.2deg);
+  }
+}
+
+@keyframes doorIdlePeekRight {
+  0%, 18%, 100% {
+    transform: translate3d(0, 0, 0) rotateY(0deg);
+  }
+  46%, 56% {
+    transform: translate3d(2.5px, 0, 0) rotateY(4.2deg);
+  }
 }
 
 /* 3D Outward/Sideways Swing on Both Sides when Tapped in the Middle */
 .door-cover.is-opening .door-left {
+  animation: none;
   transform: translate3d(-14%, 0, 0) rotateY(-102deg);
   filter: brightness(0.96);
 }
 
 .door-cover.is-opening .door-right {
+  animation: none;
   transform: translate3d(14%, 0, 0) rotateY(102deg);
   filter: brightness(0.96);
 }
@@ -284,10 +345,10 @@ body.cover-locked .music-sticky-bar {
   opacity: 0;
 }
 
-/* Invisible Central Tap Target over the Antique Brass Handles (Zero Text) */
+/* Invisible Central Tap Target over the Antique Brass Handles with Minimal Golden Touch-Ripple Rings */
 .door-center-trigger {
   position: absolute;
-  top: 55%;
+  top: 56.5%;
   left: 50%;
   transform: translate(-50%, -50%);
   width: clamp(220px, 36vw, 400px);
@@ -300,8 +361,87 @@ body.cover-locked .music-sticky-bar {
   z-index: 10;
   padding: 0;
   margin: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
   -webkit-tap-highlight-color: transparent;
   appearance: none;
+}
+
+/* Minimalist Concentric Golden Touch-Ripple Indicator Centered Between the Two Brass Handles */
+.door-tap-cue {
+  position: relative;
+  width: 64px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  pointer-events: none;
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+.door-cover.is-opening .door-tap-cue {
+  opacity: 0;
+  transform: scale(1.4);
+}
+
+.door-tap-core {
+  width: 13px;
+  height: 13px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    #fffdf4 0%,
+    #f8df9b 55%,
+    #d4a243 100%
+  );
+  border: 1.5px solid rgba(255, 250, 232, 0.92);
+  box-shadow:
+    0 0 12px rgba(255, 230, 152, 0.95),
+    0 0 24px rgba(218, 165, 62, 0.65),
+    0 2px 6px rgba(62, 41, 14, 0.45);
+  animation: tapCorePulse 1.7s ease-in-out infinite alternate;
+}
+
+.door-tap-ripple {
+  position: absolute;
+  inset: 0;
+  border-radius: 50%;
+  border: 1.5px solid rgba(255, 244, 204, 0.88);
+  box-shadow:
+    0 0 12px rgba(246, 206, 114, 0.55),
+    inset 0 0 8px rgba(246, 206, 114, 0.35);
+  opacity: 0;
+  animation: tapGoldRipple 2.6s cubic-bezier(0.22, 0.61, 0.36, 1) infinite;
+}
+
+.door-tap-ripple.ripple-2 {
+  animation-delay: 1.3s;
+}
+
+@keyframes tapCorePulse {
+  0% {
+    transform: scale(0.88);
+    opacity: 0.78;
+  }
+  100% {
+    transform: scale(1.14);
+    opacity: 1;
+  }
+}
+
+@keyframes tapGoldRipple {
+  0% {
+    transform: scale(0.25);
+    opacity: 0;
+  }
+  18% {
+    opacity: 0.88;
+  }
+  100% {
+    transform: scale(1.65);
+    opacity: 0;
+  }
 }
 
 @media (max-width: 809.98px) {
