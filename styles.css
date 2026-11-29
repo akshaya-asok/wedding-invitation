@@ -28,6 +28,7 @@
   --font-manrope: "Manrope", sans-serif;
   --font-merienda: "Merienda", cursive;
   --font-satisfy: "Satisfy", cursive;
+  --font-playfair: "Playfair Display", Georgia, serif;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -822,6 +823,8 @@ body.cover-locked .music-sticky-bar {
   letter-spacing: 0.01em;
   line-height: 1.45;
   color: #7a144e;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.7px #000000;
   text-shadow:
     0 1px 2px rgba(255, 248, 224, 0.55),
     0 0 14px rgba(255, 240, 210, 0.35);
@@ -844,6 +847,8 @@ body.cover-locked .music-sticky-bar {
   letter-spacing: 0.01em;
   line-height: 1.45;
   color: #7a144e;
+  paint-order: stroke fill;
+  -webkit-text-stroke: 0.65px #000000;
   text-shadow:
     0 1px 2px rgba(255, 248, 224, 0.55),
     0 0 14px rgba(255, 240, 210, 0.35);
@@ -905,18 +910,31 @@ body.cover-locked .music-sticky-bar {
 }
 
 .simple-aesthetic-frame {
-  padding: 8px;
-  border-radius: 22px;
+  position: relative;
+  padding: 10px;
+  border-radius: 260px 260px 24px 24px;
   background: linear-gradient(145deg,
-      rgba(255, 255, 255, 0.16) 0%,
-      rgba(243, 227, 178, 0.08) 100%);
+      rgba(255, 255, 255, 0.18) 0%,
+      rgba(243, 227, 178, 0.09) 100%);
   backdrop-filter: blur(12px) saturate(125%);
   -webkit-backdrop-filter: blur(12px) saturate(125%);
-  border: 1.5px solid rgba(243, 227, 178, 0.56);
+  border: 1.5px solid rgba(243, 227, 178, 0.62);
   box-shadow:
     0 20px 44px rgba(14, 19, 9, 0.38),
     0 6px 16px rgba(14, 19, 9, 0.24),
-    inset 0 1px 1px rgba(255, 255, 255, 0.32);
+    inset 0 1px 2px rgba(255, 255, 255, 0.38);
+}
+
+.arch-frame-crest {
+  position: absolute;
+  top: -19px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 112px;
+  height: 26px;
+  z-index: 5;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 6px rgba(12, 17, 7, 0.65));
 }
 
 .framed-photo-1,
@@ -929,10 +947,21 @@ body.cover-locked .music-sticky-bar {
   position: relative;
   z-index: 2;
   overflow: hidden;
-  border-radius: 15px;
-  border: 1px solid rgba(243, 227, 178, 0.38);
+  border-radius: 250px 250px 16px 16px;
+  border: 1px solid rgba(243, 227, 178, 0.44);
   background-color: #2f3d20;
   line-height: 0;
+}
+
+/* Fine inner champagne-gold pinstripe inside 1we arch portrait */
+.framed-photo-inside-1::after {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border-radius: 242px 242px 11px 11px;
+  border: 1px solid rgba(247, 233, 192, 0.42);
+  pointer-events: none;
+  z-index: 3;
 }
 
 .borderless-aesthetic-photo {
@@ -971,19 +1000,38 @@ body.cover-locked .music-sticky-bar {
   position: absolute;
   top: 50%;
   left: 50%;
-  width: 70%;
+  width: 72%;
   height: auto;
   max-width: none;
   transform: translate(-50%, -50%);
-  /* very soft edge feather only (no cropping) so the sharp photo melts into the halo */
-  -webkit-mask-image:
-    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
-  -webkit-mask-composite: source-in;
-  mask-image:
-    linear-gradient(to right, transparent 0, #000 7%, #000 93%, transparent 100%),
-    linear-gradient(to bottom, transparent 0, #000 6%, #000 94%, transparent 100%);
-  mask-composite: intersect;
+  border-radius: 46% / 44%;
+  /* Smooth elliptical radial feather: keeps 100% of both faces sharp while melting rectangular corners into the oval halo */
+  -webkit-mask-image: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    #000 0%,
+    #000 71%,
+    rgba(0, 0, 0, 0.72) 83%,
+    rgba(0, 0, 0, 0.24) 93%,
+    transparent 100%
+  );
+  mask-image: radial-gradient(
+    ellipse 50% 50% at 50% 50%,
+    #000 0%,
+    #000 71%,
+    rgba(0, 0, 0, 0.72) 83%,
+    rgba(0, 0, 0, 0.24) 93%,
+    transparent 100%
+  );
+}
+
+.oval-filigree-svg {
+  position: absolute;
+  inset: -2%;
+  width: 104%;
+  height: 104%;
+  z-index: 4;
+  pointer-events: none;
+  filter: drop-shadow(0 2px 8px rgba(12, 17, 7, 0.55));
 }
 
 .framed-photo-inside-1 img,
@@ -1415,28 +1463,28 @@ body.cover-locked .music-sticky-bar {
 }
 
 .cta-Headline {
-  font-family: var(--font-cormorant-upright);
+  font-family: var(--font-playfair);
 }
 
 .cta-headline {
-  font-family: var(--font-cormorant-upright);
-  font-size: 52px;
+  font-family: var(--font-playfair);
+  font-size: 42px;
   font-weight: 700;
-  letter-spacing: -0.02em;
-  line-height: 0.86;
+  letter-spacing: -0.01em;
+  line-height: 1.02;
   color: rgb(104, 66, 38);
   white-space: pre-line;
   text-shadow: 0 1px 0 rgba(255, 255, 255, 0.45);
 }
 
 .mandala-location .cta-headline {
-  line-height: 0.78;
+  line-height: 0.96;
 }
 
 .cta-subtext {
-  font-family: var(--font-cormorant-upright);
-  font-size: 19px;
-  font-weight: 700;
+  font-family: var(--font-playfair);
+  font-size: 17px;
+  font-weight: 600;
   letter-spacing: 0.01em;
   line-height: 1.35;
   color: rgb(104, 66, 38);
@@ -1499,8 +1547,8 @@ body.cover-locked .music-sticky-bar {
   border: 1.5px solid #844c6e;
   background: rgba(255, 255, 255, 0.88);
   color: #5a223c;
-  font-family: var(--font-cormorant);
-  font-size: 18px;
+  font-family: var(--font-playfair);
+  font-size: 16px;
   font-weight: 600;
   text-align: center;
   outline: none;
@@ -1525,9 +1573,9 @@ body.cover-locked .music-sticky-bar {
   border: none;
   background: #844c6e;
   color: #fff8fc;
-  font-family: var(--font-cormorant-upright);
-  font-size: 17px;
-  font-weight: 700;
+  font-family: var(--font-playfair);
+  font-size: 15px;
+  font-weight: 600;
   letter-spacing: 0.02em;
   cursor: pointer;
   box-shadow: 0 4px 12px rgba(90, 34, 60, 0.26);
@@ -1545,8 +1593,8 @@ body.cover-locked .music-sticky-bar {
 
 .rsvp-status-msg {
   min-height: 18px;
-  font-family: var(--font-cormorant);
-  font-size: 14px;
+  font-family: var(--font-playfair);
+  font-size: 13px;
   font-weight: 600;
   color: #5a223c;
   line-height: 1.25;
@@ -2294,12 +2342,17 @@ body.cover-locked .music-sticky-bar {
   }
 
   .simple-aesthetic-frame {
-    padding: 6px;
-    border-radius: 20px;
+    padding: 7px;
+    border-radius: 210px 210px 20px 20px;
   }
 
   .framed-photo-inside {
-    border-radius: 14px;
+    border-radius: 202px 202px 14px 14px;
+  }
+
+  .framed-photo-inside-1::after {
+    inset: 6px;
+    border-radius: 196px 196px 10px 10px;
   }
 
   .borderless-aesthetic-photo .framed-photo-inside-2 {
@@ -2426,11 +2479,11 @@ body.cover-locked .music-sticky-bar {
   }
 
   .cta-headline {
-    font-size: 44px;
+    font-size: 34px;
   }
 
   .cta-subtext {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .mandala-location,
@@ -2457,12 +2510,12 @@ body.cover-locked .music-sticky-bar {
 
   .mandala-location .cta-headline,
   .mandala-rsvp .cta-headline {
-    font-size: 38px;
+    font-size: 30px;
   }
 
   .mandala-location .cta-subtext,
   .mandala-rsvp .cta-subtext {
-    font-size: 15px;
+    font-size: 14px;
   }
 
   .rsvp-form-block {
