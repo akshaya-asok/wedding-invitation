@@ -29,7 +29,7 @@
   --font-merienda: "Merienda", cursive;
   --font-satisfy: "Satisfy", cursive;
   --font-playfair: "Playfair Display", Georgia, serif;
-  --font-amarante: "Amarante", Georgia, serif;
+  --font-jacques-francois: "Jacques Francois", Georgia, serif;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -666,7 +666,7 @@ body.cover-locked .music-sticky-bar {
 }
 
 .hero-word {
-  font-family: var(--font-amarante);
+  font-family: var(--font-jacques-francois);
   font-size: 74px;
   font-weight: 300;
   letter-spacing: 0.02em;
