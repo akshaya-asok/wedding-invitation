@@ -859,6 +859,17 @@
     const submitBtn = document.getElementById("rsvp-submit-btn");
     if (!form || !input || !statusMsg || !submitBtn) return;
 
+    const rsvpCfg = CFG.coupleSection?.rsvpCta || {};
+    const formUrl = (
+      rsvpCfg.googleFormUrl ||
+      "https://docs.google.com/forms/d/e/1FAIpQLScXc6mUVfkYqprC9Sskd_aJoiaDlEGk6-k3PiS-6oiPsydbCg/formResponse"
+    ).trim();
+    const entryId = (rsvpCfg.googleFormEntryId || "entry.608976263").trim();
+    const actionUrl = formUrl.replace(/\/viewform(\?.*)?$/i, "/formResponse");
+
+    form.setAttribute("action", actionUrl);
+    input.setAttribute("name", entryId);
+
     form.addEventListener("submit", (e) => {
       e.preventDefault();
       const rawVal = input.value.trim();
@@ -870,17 +881,13 @@
         return;
       }
 
-      const rsvpCfg = CFG.coupleSection?.rsvpCta || {};
-      const formUrl = (
-        rsvpCfg.googleFormUrl ||
-        "https://docs.google.com/forms/d/e/1FAIpQLScXc6mUVfkYqprC9Sskd_aJoiaDlEGk6-k3PiS-6oiPsydbCg/formResponse"
-      ).trim();
-      const entryId = (rsvpCfg.googleFormEntryId || "entry.608976263").trim();
-
       submitBtn.disabled = true;
       submitBtn.textContent = "Sending...";
 
+      let completed = false;
       const finishSubmission = () => {
+        if (completed) return;
+        completed = true;
         submitBtn.disabled = false;
         submitBtn.textContent = "Submitted";
         statusMsg.textContent = `Thank you! RSVP for ${count} ${count === 1 ? "guest" : "guests"} submitted.`;
@@ -890,18 +897,31 @@
         }, 3500);
       };
 
-      if (formUrl && !formUrl.includes("YOUR_GOOGLE_FORM_ID")) {
-        const actionUrl = formUrl.replace(/\/viewform(\?.*)?$/i, "/formResponse");
-        const formData = new FormData();
-        formData.append(entryId, String(count));
+      if (actionUrl && !actionUrl.includes("YOUR_GOOGLE_FORM_ID")) {
+        // Use application/x-www-form-urlencoded (URLSearchParams) + GET/POST fallback required by Google Forms
+        const params = new URLSearchParams();
+        params.append(entryId, String(count));
+        params.append("fvv", "1");
+        params.append("pageHistory", "0");
+        params.append("submit", "Submit");
 
         fetch(actionUrl, {
           method: "POST",
           mode: "no-cors",
-          body: formData,
+          headers: {
+            "Content-Type": "application/x-www-form-urlencoded",
+          },
+          body: params.toString(),
         })
           .then(finishSubmission)
-          .catch(finishSubmission);
+          .catch(() => {
+            // Fallback: submit via hidden iframe GET/POST query
+            const iframe = document.getElementById("rsvp-hidden-iframe");
+            if (iframe) {
+              iframe.src = `${actionUrl}?${params.toString()}`;
+            }
+            finishSubmission();
+          });
       } else {
         finishSubmission();
       }

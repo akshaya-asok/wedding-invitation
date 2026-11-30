@@ -25,11 +25,11 @@
   <meta name="twitter:description" content="Wedding Invitation" />
   <meta name="twitter:image" content="https://wedding-invitation-ivory-pi.vercel.app/assets/og-cover.jpg" />
 
-  <!-- Google Fonts matching exact City-3 Typography + Merienda, Satisfy & Playfair Display -->
+  <!-- Google Fonts matching exact City-3 Typography + Merienda, Satisfy, Playfair Display & Amarante -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Infant:wght@400;700&family=Cormorant+Unicase:wght@400&family=Cormorant+Upright:wght@400;700&family=Cormorant:wght@400;600&family=Gotu&family=Manrope:wght@600&family=Merienda:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Satisfy&family=Yaldevi:wght@400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Aboreto&family=Amarante&family=Cormorant+Infant:wght@400;700&family=Cormorant+Unicase:wght@400&family=Cormorant+Upright:wght@400;700&family=Cormorant:wght@400;600&family=Gotu&family=Manrope:wght@600&family=Merienda:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Satisfy&family=Yaldevi:wght@400&display=swap"
     rel="stylesheet" />
 
   <link rel="preload" as="image" href="assets/door-left.jpg" fetchpriority="high" />
@@ -243,9 +243,12 @@
                       <h2 id="cta-rsvp-headline" class="cta-headline">Please&#10;RSVP</h2>
                       <p id="cta-rsvp-subtext" class="cta-subtext">Add guest count here</p>
                     </label>
-                    <form id="rsvp-count-form" class="mandala-rsvp-form" novalidate>
+                    <iframe name="rsvp-hidden-iframe" id="rsvp-hidden-iframe" title="RSVP Submission Target" style="display:none;" aria-hidden="true"></iframe>
+                    <form id="rsvp-count-form" class="mandala-rsvp-form" action="https://docs.google.com/forms/d/e/1FAIpQLScXc6mUVfkYqprC9Sskd_aJoiaDlEGk6-k3PiS-6oiPsydbCg/formResponse" method="POST" target="rsvp-hidden-iframe" novalidate>
+                      <input type="hidden" name="fvv" value="1" />
+                      <input type="hidden" name="pageHistory" value="0" />
                       <div class="rsvp-input-group">
-                        <input id="rsvp-guest-count" class="rsvp-count-input" type="number" name="guestCount" min="1"
+                        <input id="rsvp-guest-count" class="rsvp-count-input" type="number" name="entry.608976263" min="1"
                           max="50" placeholder="Count" required aria-label="Number of guests attending" />
                         <button id="rsvp-submit-btn" class="rsvp-submit-btn" type="submit">Submit</button>
                       </div>
