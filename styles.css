@@ -881,11 +881,12 @@ body.cover-locked .music-sticky-bar {
 
 .glass-invite-heading {
   font-family: var(--font-magnolia-script);
-  font-size: 30px;
-  font-weight: 400;
+  font-size: 32px;
+  font-weight: 700;
   letter-spacing: 0.01em;
   line-height: 1.65;
   color: #7a1438;
+  -webkit-text-stroke: 0.35px #7a1438;
   text-shadow: 0 1px 2px rgba(255, 250, 240, 0.55);
 }
 
@@ -2528,7 +2529,7 @@ body.cover-locked .music-sticky-bar {
   }
 
   .glass-invite-heading {
-    font-size: 24px;
+    font-size: 26px;
   }
 
   .glass-invite-date {
