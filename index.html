@@ -25,13 +25,18 @@
   <meta name="twitter:description" content="Wedding Invitation" />
   <meta name="twitter:image" content="https://wedding-invitation-ivory-pi.vercel.app/assets/og-cover.jpg" />
 
-  <!-- Google Fonts matching exact City-3 Typography + Merienda, Satisfy, Playfair Display & Jacques Francois -->
+  <!-- Google Fonts matching exact City-3 Typography + Merienda, Satisfy & Playfair Display -->
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link
-    href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Infant:wght@400;700&family=Cormorant+Unicase:wght@400&family=Cormorant+Upright:wght@400;700&family=Cormorant:wght@400;600&family=Gotu&family=Jacques+Francois&family=Manrope:wght@600&family=Merienda:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Satisfy&family=Yaldevi:wght@400&display=swap"
+    href="https://fonts.googleapis.com/css2?family=Aboreto&family=Cormorant+Infant:wght@400;700&family=Cormorant+Unicase:wght@400&family=Cormorant+Upright:wght@400;700&family=Cormorant:wght@400;600&family=Gotu&family=Manrope:wght@600&family=Merienda:wght@400;600;700&family=Playfair+Display:ital,wght@0,400..700;1,400..700&family=Satisfy&family=Yaldevi:wght@400&display=swap"
     rel="stylesheet" />
 
+  <link rel="preload" as="font" href="assets/merguda-serif.otf" type="font/otf" crossorigin />
+  <link rel="preload" as="font" href="assets/romance-delighter.ttf" type="font/ttf" crossorigin />
+  <link rel="preload" as="font" href="assets/magnolia-script.otf" type="font/otf" crossorigin />
+  <link rel="preload" as="font" href="assets/made-mirage.otf" type="font/otf" crossorigin />
+  <link rel="preload" as="font" href="assets/becron.otf" type="font/otf" crossorigin />
   <link rel="preload" as="image" href="assets/door-left.jpg" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/door-right.jpg" fetchpriority="high" />
   <link rel="preload" as="image" href="assets/petal.png" />
@@ -171,7 +176,16 @@
             <div class="glass-projection-card">
               <p class="glass-invite-heading">Together with our families, we invite you to celebrate our love at our
                 wedding reception!</p>
-              <p class="glass-invite-date">23 Jan 2027<br />4.30 pm - 9 pm</p>
+              <div class="glass-invite-date" aria-label="23 January 2027, Saturday, 4.30 pm to 9 pm">
+                <span class="invite-date-text invite-date-day">23</span>
+                <span class="invite-date-divider" aria-hidden="true"></span>
+                <div class="invite-date-month-year">
+                  <span class="invite-date-text invite-date-month">JANUARY</span>
+                  <span class="invite-date-text invite-date-year">2027</span>
+                </div>
+                <span class="invite-date-text invite-date-time">4.30 PM - 9 PM</span>
+                <span class="invite-date-text invite-date-weekday">SATURDAY</span>
+              </div>
               <p class="glass-invite-location">at Mount Carmel Convention Centre, Vazhuthacaud</p>
             </div>
           </div>
@@ -304,6 +318,32 @@
                 </text>
               </svg>
             </h2>
+          </div>
+
+          <!-- Live Wedding Reception Countdown Timer (23 Jan 2027 • 4:30 PM IST) -->
+          <div class="wedding-countdown-wrapper" aria-label="Countdown to the Wedding Reception">
+            <p class="wedding-countdown-label">Until We Celebrate</p>
+            <div class="wedding-countdown-grid" role="timer" aria-live="off">
+              <div class="countdown-card">
+                <span id="cd-days" class="countdown-value">00</span>
+                <span class="countdown-label">Days</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-card">
+                <span id="cd-hours" class="countdown-value">00</span>
+                <span class="countdown-label">Hours</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-card">
+                <span id="cd-minutes" class="countdown-value">00</span>
+                <span class="countdown-label">Mins</span>
+              </div>
+              <span class="countdown-sep" aria-hidden="true">:</span>
+              <div class="countdown-card">
+                <span id="cd-seconds" class="countdown-value">00</span>
+                <span class="countdown-label">Secs</span>
+              </div>
+            </div>
           </div>
         </div>
       </section>

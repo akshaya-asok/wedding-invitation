@@ -3,6 +3,54 @@
    Matches exact Framer layout, responsive breakpoints, typography & motion
    ========================================================================== */
 
+@font-face {
+  font-family: "Merguda Serif";
+  src: url("assets/merguda-serif.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Romance Delighter";
+  src: url("assets/romance-delighter.ttf") format("truetype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Romance Delighter";
+  src: url("assets/romance-delighter-bold.ttf") format("truetype");
+  font-weight: 700;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Magnolia Script";
+  src: url("assets/magnolia-script.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "MADE Mirage";
+  src: url("assets/made-mirage.otf") format("opentype");
+  font-weight: 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Becron";
+  src: url("assets/becron.otf") format("opentype");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
 *,
 *::before,
 *::after {
@@ -29,7 +77,11 @@
   --font-merienda: "Merienda", cursive;
   --font-satisfy: "Satisfy", cursive;
   --font-playfair: "Playfair Display", Georgia, serif;
-  --font-jacques-francois: "Jacques Francois", Georgia, serif;
+  --font-merguda-serif: "Merguda Serif", Georgia, serif;
+  --font-romance-delighter: "Romance Delighter", cursive;
+  --font-magnolia-script: "Magnolia Script", cursive;
+  --font-made-mirage: "MADE Mirage", Georgia, serif;
+  --font-becron: "Becron", Georgia, serif;
 
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
@@ -666,25 +718,27 @@ body.cover-locked .music-sticky-bar {
 }
 
 .hero-word {
-  font-family: var(--font-jacques-francois);
-  font-size: 74px;
-  font-weight: 300;
-  letter-spacing: 0.02em;
-  color: #fff9e2;
+  font-family: var(--font-merguda-serif);
+  font-size: 72px;
+  font-weight: 400;
+  letter-spacing: 0.015em;
+  color: #f0dcc0;
   paint-order: stroke fill;
-  -webkit-text-stroke: 1.7px #dc7628;
+  -webkit-text-stroke: 1px #d97a32;
   text-shadow:
-    0 0 12px rgba(255, 248, 210, 0.75),
-    0 0 24px rgba(255, 226, 145, 0.45),
-    0 2px 10px rgba(32, 22, 8, 0.28);
+    0 1px 6px rgba(42, 30, 14, 0.28),
+    0 0 10px rgba(240, 220, 192, 0.28);
   text-align: center;
   white-space: pre;
-  line-height: 1.4em;
+  line-height: 1.3em;
   will-change: transform;
 }
 
 .hero-word.word-weds {
-  line-height: 0.8em;
+  font-family: var(--font-romance-delighter);
+  font-size: 76px;
+  letter-spacing: 0;
+  line-height: 0.85em;
 }
 
 /* Initial pre-entrance states matching Framer appear animations */
@@ -805,61 +859,128 @@ body.cover-locked .music-sticky-bar {
   position: relative;
   width: 100%;
   max-width: 680px;
-  padding: 34px 40px;
+  padding: 48px 40px;
   border-radius: 22px;
   background: linear-gradient(145deg,
-      rgba(255, 248, 228, 0.34) 0%,
-      rgba(243, 227, 178, 0.22) 100%);
-  backdrop-filter: blur(16px) saturate(135%);
-  -webkit-backdrop-filter: blur(16px) saturate(135%);
-  border: 1.5px solid rgba(243, 227, 178, 0.62);
+      rgba(255, 255, 255, 0.56) 0%,
+      rgba(255, 255, 255, 0.42) 100%);
+  backdrop-filter: blur(14px) brightness(1.32);
+  -webkit-backdrop-filter: blur(14px) brightness(1.32);
+  border: 1.5px solid rgba(255, 255, 255, 0.78);
   box-shadow:
-    0 18px 42px rgba(14, 19, 9, 0.34),
-    inset 0 1px 1px rgba(255, 255, 255, 0.45);
+    0 12px 34px rgba(14, 19, 9, 0.14),
+    inset 0 0 34px rgba(255, 255, 255, 0.42),
+    inset 0 1px 1px rgba(255, 255, 255, 0.82);
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  gap: 14px;
+  gap: 96px;
   text-align: center;
 }
 
 .glass-invite-heading {
-  font-family: var(--font-merienda);
+  font-family: var(--font-magnolia-script);
   font-size: 24px;
-  font-weight: 700;
+  font-weight: 400;
   letter-spacing: 0.01em;
-  line-height: 1.45;
-  color: #7a144e;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 0.7px #000000;
-  text-shadow:
-    0 1px 2px rgba(255, 248, 224, 0.55),
-    0 0 14px rgba(255, 240, 210, 0.35);
+  line-height: 1.65;
+  color: #7a1438;
+  text-shadow: 0 1px 2px rgba(255, 250, 240, 0.55);
 }
 
 .glass-invite-date {
-  font-family: var(--font-merienda);
+  width: 100%;
+  font-family: var(--font-made-mirage);
+  font-weight: 500;
+  color: #000000;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 1.5px minmax(0, 1fr);
+  grid-template-rows: auto auto;
+  column-gap: 24px;
+  row-gap: 16px;
+  align-items: center;
+  justify-content: center;
+  text-transform: uppercase;
+}
+
+.invite-date-text {
+  color: #000000;
+}
+
+.invite-date-day {
+  grid-column: 1;
+  grid-row: 1;
+  justify-self: end;
+  font-size: 82px;
+  line-height: 0.86;
+  letter-spacing: 0.02em;
+}
+
+.invite-date-divider {
+  grid-column: 2;
+  grid-row: 1;
+  width: 1.5px;
+  height: 100%;
+  min-height: 68px;
+  align-self: stretch;
+  background-color: #000000;
+  border-radius: 1px;
+}
+
+.invite-date-month-year {
+  grid-column: 3;
+  grid-row: 1;
+  justify-self: start;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 8px;
+  text-align: left;
+}
+
+.invite-date-month {
   font-size: 28px;
-  font-weight: 700;
-  letter-spacing: 0.015em;
-  line-height: 1.3;
-  color: #fffaf0;
-  text-shadow: 0 2px 12px rgba(15, 20, 9, 0.6);
+  letter-spacing: 0.09em;
+  line-height: 1;
+}
+
+.invite-date-year {
+  font-size: 27px;
+  letter-spacing: 0.08em;
+  line-height: 1;
+}
+
+.invite-date-time {
+  grid-column: 1;
+  grid-row: 2;
+  justify-self: end;
+  font-size: 18px;
+  letter-spacing: 0.08em;
+  line-height: 1.2;
+  white-space: nowrap;
+}
+
+.invite-date-weekday {
+  grid-column: 3;
+  grid-row: 2;
+  justify-self: start;
+  font-size: 18px;
+  letter-spacing: 0.1em;
+  line-height: 1.2;
+  white-space: nowrap;
 }
 
 .glass-invite-location {
-  font-family: var(--font-merienda);
-  font-size: 20px;
-  font-weight: 700;
-  letter-spacing: 0.01em;
-  line-height: 1.45;
-  color: #7a144e;
-  paint-order: stroke fill;
-  -webkit-text-stroke: 0.65px #000000;
-  text-shadow:
-    0 1px 2px rgba(255, 248, 224, 0.55),
-    0 0 14px rgba(255, 240, 210, 0.35);
+  font-family: var(--font-becron);
+  font-size: 18px;
+  font-weight: 400;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  line-height: 1.55;
+  color: #0f3b5c;
+  text-shadow: 0 1px 2px rgba(255, 250, 240, 0.55);
 }
 
 /* Stylized Smile-Curved Closing Greeting ("We can't wait to see you there!" in Satisfy Font) */
@@ -897,6 +1018,88 @@ body.cover-locked .music-sticky-bar {
   font-weight: 400;
   letter-spacing: 0.015em;
   fill: #f7e9c0;
+}
+
+/* Live Wedding Reception Countdown Timer at End of Website */
+.wedding-countdown-wrapper {
+  position: relative;
+  z-index: 4;
+  width: 100%;
+  padding: 6px 20px 44px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 18px;
+  text-align: center;
+}
+
+.wedding-countdown-label {
+  font-family: var(--font-playfair);
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: #f3e3b2;
+  text-shadow: 0 2px 10px rgba(12, 17, 7, 0.72);
+}
+
+.wedding-countdown-grid {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  padding: 18px 26px;
+  border-radius: 22px;
+  background: linear-gradient(
+    145deg,
+    rgba(255, 250, 235, 0.16) 0%,
+    rgba(243, 227, 178, 0.08) 100%
+  );
+  backdrop-filter: blur(12px) saturate(125%);
+  -webkit-backdrop-filter: blur(12px) saturate(125%);
+  border: 1.5px solid rgba(243, 227, 178, 0.5);
+  box-shadow:
+    0 18px 38px rgba(12, 17, 7, 0.34),
+    inset 0 1px 1px rgba(255, 255, 255, 0.32);
+}
+
+.countdown-card {
+  min-width: 72px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 4px;
+}
+
+.countdown-value {
+  font-family: var(--font-made-mirage);
+  font-size: 40px;
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.04em;
+  font-variant-numeric: tabular-nums;
+  color: #fff8e2;
+  text-shadow: 0 2px 12px rgba(12, 17, 7, 0.65);
+}
+
+.countdown-label {
+  font-family: var(--font-playfair);
+  font-size: 12px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: #f0dfa8;
+  opacity: 0.92;
+}
+
+.countdown-sep {
+  font-family: var(--font-made-mirage);
+  font-size: 30px;
+  line-height: 1;
+  color: rgba(243, 227, 178, 0.72);
+  transform: translateY(-9px);
 }
 
 /* Framed Couple Photos (1we & 2we — Simple Translucent Olive-Glass & Champagne-Gold Borders) */
@@ -2283,8 +2486,12 @@ body.cover-locked .music-sticky-bar {
   }
 
   .hero-word {
-    font-size: 39px;
-    -webkit-text-stroke: 1.35px #dc7628;
+    font-size: 38px;
+    -webkit-text-stroke: 0.8px #d97a32;
+  }
+
+  .hero-word.word-weds {
+    font-size: 40px;
   }
 
   .hero-structure {
@@ -2314,9 +2521,9 @@ body.cover-locked .music-sticky-bar {
 
   .glass-projection-card {
     max-width: 100%;
-    padding: 26px 22px;
+    padding: 42px 22px;
     border-radius: 20px;
-    gap: 11px;
+    gap: 76px;
   }
 
   .glass-invite-heading {
@@ -2324,11 +2531,38 @@ body.cover-locked .music-sticky-bar {
   }
 
   .glass-invite-date {
-    font-size: 22px;
+    column-gap: 14px;
+    row-gap: 12px;
+  }
+
+  .invite-date-time,
+  .invite-date-weekday {
+    font-size: 13px;
+    letter-spacing: 0.06em;
+  }
+
+  .invite-date-day {
+    font-size: 62px;
+  }
+
+  .invite-date-divider {
+    min-height: 52px;
+  }
+
+  .invite-date-month-year {
+    gap: 6px;
+  }
+
+  .invite-date-month {
+    font-size: 21px;
+  }
+
+  .invite-date-year {
+    font-size: 20px;
   }
 
   .glass-invite-location {
-    font-size: 16px;
+    font-size: 15px;
   }
 
   .closing-greeting-wrapper {
@@ -2342,6 +2576,41 @@ body.cover-locked .music-sticky-bar {
 
   .closing-greeting-svg-text {
     font-size: 44px;
+  }
+
+  .wedding-countdown-wrapper {
+    padding: 4px 14px 36px;
+    gap: 14px;
+  }
+
+  .wedding-countdown-label {
+    font-size: 12px;
+    letter-spacing: 0.2em;
+  }
+
+  .wedding-countdown-grid {
+    gap: 6px;
+    padding: 14px 14px;
+    border-radius: 18px;
+    max-width: 94vw;
+  }
+
+  .countdown-card {
+    min-width: 56px;
+  }
+
+  .countdown-value {
+    font-size: 28px;
+  }
+
+  .countdown-label {
+    font-size: 10px;
+    letter-spacing: 0.12em;
+  }
+
+  .countdown-sep {
+    font-size: 22px;
+    transform: translateY(-7px);
   }
 
   .framed-photo-slot,

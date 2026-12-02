@@ -180,12 +180,12 @@ window.WEDDING_CONFIG = {
   footer: {
     headingTop: "The countdown",
     headingBottom: "begins",
-    // ISO 8601 target date for the wedding countdown
-    targetDate: "2027-03-10T00:00:00.000Z",
+    // ISO 8601 target date for the wedding reception (23 Jan 2027, 4:30 PM IST)
+    targetDate: "2027-01-23T16:30:00+05:30",
     closingLine1: "Looking forward to seeing you",
-    closingLine2: "Mittal and Gupta Family",
+    closingLine2: "Anand Mahadevan & Akshaya",
     backToTopLabel: "Back to top",
-    copyright: "© Missing Piece 2026",
+    copyright: "© Anand Mahadevan & Akshaya 2027",
   },
 };
 

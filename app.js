@@ -821,28 +821,33 @@
   }
 
   /* ==========================================================================
-     7. LIVE COUNTDOWN TIMER (DD D  HH H  MM M)
+     7. LIVE COUNTDOWN TIMER (DAYS · HOURS · MINS · SECS)
      ========================================================================== */
   function initCountdown() {
     const daysEl = document.getElementById("cd-days");
     const hoursEl = document.getElementById("cd-hours");
     const minutesEl = document.getElementById("cd-minutes");
+    const secondsEl = document.getElementById("cd-seconds");
     if (!daysEl || !hoursEl || !minutesEl) return;
 
-    const targetIso = CFG.footer?.targetDate || "2027-03-10T00:00:00.000Z";
+    const targetIso = CFG.footer?.targetDate || "2027-01-23T16:30:00+05:30";
     const targetMs = new Date(targetIso).getTime();
 
     function updateTimer() {
       const now = Date.now();
       const diffMs = Math.max(0, targetMs - now);
-      const totalMinutes = Math.floor(diffMs / (1000 * 60));
-      const days = Math.floor(totalMinutes / (60 * 24));
-      const hours = Math.floor((totalMinutes % (60 * 24)) / 60);
-      const minutes = totalMinutes % 60;
+      const totalSeconds = Math.floor(diffMs / 1000);
+      const days = Math.floor(totalSeconds / (60 * 60 * 24));
+      const hours = Math.floor((totalSeconds % (60 * 60 * 24)) / (60 * 60));
+      const minutes = Math.floor((totalSeconds % (60 * 60)) / 60);
+      const seconds = totalSeconds % 60;
 
-      daysEl.textContent = `${String(days).padStart(2, "0")} D `;
-      hoursEl.textContent = `${String(hours).padStart(2, "0")} H `;
-      minutesEl.textContent = `${String(minutes).padStart(2, "0")} M `;
+      daysEl.textContent = String(days).padStart(2, "0");
+      hoursEl.textContent = String(hours).padStart(2, "0");
+      minutesEl.textContent = String(minutes).padStart(2, "0");
+      if (secondsEl) {
+        secondsEl.textContent = String(seconds).padStart(2, "0");
+      }
     }
 
     updateTimer();
